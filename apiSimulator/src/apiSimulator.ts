@@ -99,14 +99,14 @@ interface Product {
 export class NetworkError extends Error{
     constructor(message: string) {
         super(message);
-        this.name = "NetworkError....."
+        this.name = "network error";
     }
 }
 
 export class DataError extends Error{
     constructor(message: string) {
         super(message);
-            this.name = "DataError...missing fields in the API response";
+        this.name = "data error";
         }
     }
 
@@ -118,6 +118,12 @@ const productCatalog: Product[]
     {id: 2, name: "Headphones", price: 200 }
     ];
 
+ const review: {[id: number]:string[]} = {
+    1:['I love this producct'],
+    2:['I will defenately get this again']
+ }
+  
+
 const salesReport: Sales[]
     =[
         {totalSales: 10000, unitsSold: 100, averagePrice: 100}
@@ -126,10 +132,10 @@ const salesReport: Sales[]
 export function fetchProductCatalog() {
     return new Promise<Product[]> ((resolve, reject) => {
         setTimeout(() => {
-            if (Math.random() < 0.8) {
+            if (Math.random() < 0.2) {
                 resolve(productCatalog)
             }else{
-                // reject(("Failed to fetch product catalog"));
+                //reject(("Failed to fetch product catalog"));
                  reject((new NetworkError("Failed to fetch product catalog")))
             }
         }, 1000);
@@ -139,12 +145,12 @@ export function fetchProductCatalog() {
 
 export function fetchProductReviews(productId: number) {
     return new Promise<string[]> ((resolve, reject) => {
-        const reviews: string[] = ['good product','I love this product'];
+        const dataReview = review[1]
         setTimeout(() => {
             if(Math.random() < 0.3){
-                resolve(reviews)
+                resolve(dataReview)
             }else{
-                // reject((`Failed to fetch reviews for product ID ${productId}`))
+                //reject((`Failed to fetch reviews for product ID ${productId}`))
                 reject((new DataError(`Failed to fetch reviews for product ID ${productId}`)))
             }
             }, 1500)
@@ -158,7 +164,7 @@ export function fetchSalesReport() {
             if(Math.random() < 0.8) {
                 resolve(salesReport)
             }else{
-                // reject(("Failed to fetch sales report"))
+                //reject(("Failed to fetch sales report"))
                 reject((new NetworkError("Failed to fetch sales report")))
             }
         })

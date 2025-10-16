@@ -23,8 +23,10 @@ fetchProductCatalog()
     })
     .catch((error) => {
         if(error instanceof NetworkError){
+            //console.error(error.message)
             console.error(`\n[NETWORK ERROR] ... (${error.message})`)
         }else if(error instanceof DataError){
+            //console.error(error.message)
             console.error(`\n[DATA ERROR] ... (${error.message})`)
         }else{
         console.error("Error:", error)}
